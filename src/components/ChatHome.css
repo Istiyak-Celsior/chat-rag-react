@@ -1,0 +1,43 @@
+.chat-home {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+.chat-main {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Tablet and smaller */
+@media (max-width: 1024px) {
+    .chat-home {
+        grid-template-columns: 280px 1fr;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .chat-home {
+        grid-template-columns: 1fr;
+    }
+
+    .user-list-panel {
+        display: none;
+    }
+
+    .chat-home.show-sidebar .user-list-panel {
+        display: flex;
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 280px;
+        z-index: 100;
+        box-shadow: var(--shadow-lg);
+    }
+}

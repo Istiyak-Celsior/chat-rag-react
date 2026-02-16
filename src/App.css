@@ -1,0 +1,14 @@
+/* App styles - keeping minimal for full-page chat layout */
+
+/* Ensure App and Routes containers take full height */
+.app-container {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ensure route children take full height */
+.app-container>* {
+  height: 100%;
+}

@@ -1,0 +1,108 @@
+.chatbot-conversation {
+    display: grid;
+    /* Default: 0 width for chat, 1fr for policies */
+    grid-template-columns: 0fr 1fr;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--bg-primary);
+    transition: grid-template-columns 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.chatbot-conversation.chat-open {
+    /* Split screen when open */
+    grid-template-columns: 1fr 1fr;
+}
+
+.chat-panel-container {
+    overflow: hidden;
+    min-width: 0;
+    /* Important for grid transition to work smoothly */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    /* When closed, strict hidden */
+}
+
+.chatbot-conversation.chat-open .chat-panel-container {
+    opacity: 1;
+    transition: opacity 0.3s ease 0.1s;
+    /* Slight delay */
+}
+
+.policies-panel-container {
+    position: relative;
+    /* Context for absolute button */
+    height: 100%;
+    overflow: hidden;
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.toggle-chat-btn {
+    position: fixed;
+    /* Fixed to viewport usually better for FAB, but relative to container works if container is 100vh */
+    bottom: 30px;
+    right: 30px;
+    top: auto;
+    /* Reset top */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #6366f1;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    /* Chip/Pill shape */
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.5);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 100;
+    /* Ensure on top */
+}
+
+.toggle-chat-btn:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(99, 102, 241, 0.6);
+    background: #4f46e5;
+}
+
+.toggle-chat-btn.active {
+    background: #ef4444;
+    /* Red for close action */
+    box-shadow: 0 4px 20px rgba(239, 68, 68, 0.4);
+    padding: 12px 20px;
+    /* Slightly smaller or same */
+}
+
+.toggle-chat-btn.active:hover {
+    background: #dc2626;
+    box-shadow: 0 10px 25px rgba(239, 68, 68, 0.5);
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+    .chatbot-conversation {
+        grid-template-columns: 0fr 1fr;
+    }
+
+    .chatbot-conversation.chat-open {
+        grid-template-columns: 1fr 0fr;
+        /* On mobile/tablet, maybe full switch? */
+    }
+
+    /* Ensure only policies show if chat closed, or chat shows if open */
+}
+
+@media (max-width: 768px) {
+    .chatbot-conversation {
+        grid-template-columns: 1fr;
+    }
+
+    /* Hide notes panel on mobile, show toggle button instead */
+    .notes-panel {
+        display: none;
+    }
+}
